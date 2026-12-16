@@ -87,13 +87,13 @@ def gitlab_mr_link(match: re.Match) -> str:
 
 
 def jira_link(match: re.Match) -> str:
-    """https://teltonika-telematics.atlassian.net/browse/PRJ-000"""
+    """https://teltonika-telematics.atlassian.net/jira/browse/PRJ-000"""
     return match.group("key")
 
 
 INPUT_TYPES = {
     r"https://gps-gitlab.teltonika.lt/(?P<path>.+?)/-/merge_requests/(?P<id>\d+)": gitlab_mr_link,
-    r"https://teltonika-telematics.atlassian.net/browse/(?P<key>[A-Z0-9]+-\d+)": jira_link,
+    r"https://teltonika-telematics.atlassian.net/(jira/)?browse/(?P<key>[A-Z0-9]+-\d+)": jira_link,
 }
 
 
@@ -103,7 +103,7 @@ def transform(text: str) -> Hyperlink:
         if match:
             alias = handler(match)
             return Hyperlink(url=match.string, text=alias)
-    raise ValueError(f"Unsupported input '{repr(text)[:92]}'")
+    raise ValueError(f"Unsupported input {repr(text)[:92]}")
 
 
 def special_paste():
